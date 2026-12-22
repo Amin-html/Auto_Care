@@ -10,6 +10,7 @@ urlpatterns = [
     path("", include("apps.users.urls")),
     path("", include("apps.garage.urls")),
     path("", include("apps.booking.urls")),
+    path("", include("apps.workorders.urls")),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
