@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" class="max-w-md mx-auto mt-10 bg-surface border border-line rounded-xl p-6 space-y-4">
+  {% csrf_token %}
+  <p>Удалить {{ object }}?</p>
+  <button class="bg-red-500 px-4 py-2 rounded-lg">Да, удалить</button>
+  <a href="{% url 'car_list' %}" class="text-muted ml-4">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="flex justify-between items-center mt-6">
+  <h1 class="text-3xl font-bold">Мой гараж</h1>
+  <a href="{% url 'car_add' %}" class="bg-accent text-bg font-semibold px-4 py-2 rounded-lg">+ Добавить</a>
+</div>
+<form class="auth mt-4"><input name="q" value="{{ request.GET.q }}" placeholder="Марка, модель или номер"></form>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
+  {% for car in object_list %}
+    <article class="bg-surface border border-line rounded-xl overflow-hidden">
+      {% if car.photo %}<img src="{{ car.photo.url }}" alt="{{ car }}" class="w-full aspect-[4/3] object-cover">
+      {% else %}<div class="aspect-[4/3] grid place-items-center text-muted">Нет фото</div>{% endif %}
+      <div class="p-4">
+        <h2 class="font-semibold">{{ car.make }} {{ car.model }}</h2>
+        <p class="text-muted text-sm">{{ car.year }} · {{ car.plate }} · {{ car.mileage }} км</p>
+        <a href="{% url 'car_edit' car.pk %}" class="text-accent mr-4">Изменить</a>
+        <a href="{% url 'car_delete' car.pk %}" class="text-red-500">Удалить</a>
+      </div>
+    </article>
+  {% empty %}
+    <p class="text-muted">Машин не найдено.</p>
+  {% endfor %}
+</div>
+{% if is_paginated %}
+<div class="flex gap-4 mt-6">
+  {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q|urlencode }}">← Назад</a>{% endif %}
+  {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q|urlencode }}">Дальше →</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
