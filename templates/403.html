@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}403 — Доступ запрещён | AutoCare{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto my-12 p-6 bg-surface border border-line rounded-xl text-center">
+  <p class="text-5xl font-bold text-accent mb-2">403</p>
+  <h1 class="text-xl font-semibold mb-2">У вас нет прав для этого действия</h1>
+  <p class="text-muted text-sm mb-6">Возможно, раздел доступен только для другой роли или требуется авторизация.</p>
+  <a href="{% url 'home' %}" class="inline-block bg-accent text-bg font-medium px-4 py-2 rounded-lg">На главную</a>
+</div>
+{% endblock %}

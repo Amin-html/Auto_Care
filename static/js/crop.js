@@ -1,7 +1,7 @@
 const input = document.getElementById("id_photo");
 const preview = document.getElementById("preview");
 const rotate = document.getElementById("rotate");
-const form = document.getElementById("car-form");
+const form = input.form;
 let cropper;
 
 input.addEventListener("change", () => {
@@ -10,7 +10,7 @@ input.addEventListener("change", () => {
   cropper?.destroy();
   preview.src = URL.createObjectURL(file);
   preview.hidden = rotate.hidden = false;
-  cropper = new Cropper(preview, { aspectRatio: 4 / 3, viewMode: 1 });
+  cropper = new Cropper(preview, { aspectRatio: Number(input.dataset.ratio || 4 / 3), viewMode: 1 });
 });
 
 rotate.addEventListener("click", () => cropper.rotate(90));
@@ -18,7 +18,9 @@ rotate.addEventListener("click", () => cropper.rotate(90));
 form.addEventListener("submit", (e) => {
   if (!cropper) return;
   e.preventDefault();
-  cropper.getCroppedCanvas({ width: 1200, height: 900, fillColor: "#000" }).toBlob((blob) => {
+  const ratio = Number(input.dataset.ratio || 4 / 3);
+  const width = Number(input.dataset.width || 1200);
+  cropper.getCroppedCanvas({ width, height: width / ratio, fillColor: "#000" }).toBlob((blob) => {
     const data = new DataTransfer();
     data.items.add(new File([blob], "car.jpg", { type: "image/jpeg" }));
     input.files = data.files;

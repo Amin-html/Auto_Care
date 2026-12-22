@@ -27,6 +27,9 @@
         {% endif %}
         {% if user.role == "manager" or user.role == "admin" %}<a href="{% url 'dispatch' %}">Диспетчерская</a>{% endif %}
         {% if user.role == "master" %}<a href="{% url 'jobs' %}">Мои работы</a>{% endif %}
+        <a href="{% url 'profile' %}" class="flex items-center gap-2">
+          {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="" class="w-8 h-8 rounded-full object-cover">{% endif %}Профиль
+        </a>
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-muted">Выйти</button></form>
       {% else %}
         <a href="{% url 'login' %}" class="text-accent">Войти →</a>

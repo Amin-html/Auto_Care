@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+<div class="max-w-2xl mx-auto mt-6 space-y-4">
+  <div class="flex items-center gap-4 bg-surface border border-line rounded-xl p-6">
+    {% if user.avatar %}<img src="{{ user.avatar.url }}" alt="Аватар" class="w-20 h-20 rounded-full border-2 border-accent">
+    {% else %}<div class="w-20 h-20 rounded-full border-2 border-accent grid place-items-center text-2xl">{{ user.email|first|upper }}</div>{% endif %}
+    <div>
+      <h1 class="text-2xl font-bold">{{ user.first_name|default:"Профиль" }} {{ user.last_name }}</h1>
+      <p class="text-muted">{{ user.email }} · {{ user.get_role_display }}</p>
+    </div>
+  </div>
+  {% if user.role == "client" or user.role == "admin" %}
+  <div class="grid grid-cols-3 gap-3 text-center">
+    <div class="bg-surface border border-line rounded-xl p-4"><p class="text-2xl text-accent">{{ cars }}</p><p class="text-muted text-sm">машин</p></div>
+    <div class="bg-surface border border-line rounded-xl p-4"><p class="text-2xl text-accent">{{ visits }}</p><p class="text-muted text-sm">визитов</p></div>
+    <div class="bg-surface border border-line rounded-xl p-4"><p class="text-2xl text-accent">{{ spent|floatformat:0 }}</p><p class="text-muted text-sm">сом</p></div>
+  </div>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="auth bg-surface border border-line rounded-xl p-6 space-y-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div style="max-height:350px"><img id="preview" style="max-width:100%" hidden></div>
+    <button type="button" id="rotate" class="text-accent" hidden>Повернуть 90°</button>
+    <button class="w-full bg-accent text-bg font-semibold py-3 rounded-lg">Сохранить</button>
+    <a href="{% url 'password' %}" class="block text-center text-muted">Сменить пароль</a>
+  </form>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="{% static 'js/crop.js' %}"></script>
+{% endblock %}
