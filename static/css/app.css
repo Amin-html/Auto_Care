@@ -2,3 +2,5 @@
 .auth input:focus { outline: 2px solid #c7ff32; }
 .auth .errorlist { color: #ef4444; font-size: 14px; }
 .auth .helptext { display: none; }
+.auth select, .auth textarea { width: 100%; background: #0b0f14; border: 1px solid #2a2f37; border-radius: 8px; padding: 12px; margin-top: 4px; }
+.auth input[type=radio] { width: auto; }

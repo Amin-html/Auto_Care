@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-xl mx-auto mt-6 space-y-4">
+  <h1 class="text-2xl font-bold">Запись на сервис</h1>
+  <div class="text-red-500">{{ form.non_field_errors }}{% if form.is_bound %}{{ form.car.errors }}{{ form.start.errors }}{% endif %}</div>
+
+  <form class="auth bg-surface border border-line rounded-xl p-6 space-y-3">
+    {{ picker.as_p }}
+    <button class="w-full border border-accent text-accent py-3 rounded-lg">Показать время</button>
+  </form>
+
+  {% if slots is not None %}
+  <form method="post" action="" class="auth bg-surface border border-line rounded-xl p-6 space-y-3">
+    {% csrf_token %}
+    <input type="hidden" name="service" value="{{ picker.cleaned_data.service.pk }}">
+    <input type="hidden" name="bay" value="{{ picker.cleaned_data.bay.pk }}">
+    <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+      {% for s in slots %}
+        <label class="border border-line rounded-lg p-2 text-center">
+          <input type="radio" name="start" value="{{ s|date:'Y-m-d H:i' }}" required> {{ s|time:"H:i" }}
+        </label>
+      {% empty %}<p class="text-muted col-span-full">Свободного времени нет.</p>{% endfor %}
+    </div>
+    {% if slots %}
+      {% if not user.cars.exists %}<a href="{% url 'car_add' %}" class="text-accent">Сначала добавьте машину</a>{% endif %}
+      {{ form.car.label_tag }}{{ form.car }}
+      {{ form.complaint.label_tag }}{{ form.complaint }}
+      <button class="w-full bg-accent text-bg font-semibold py-3 rounded-lg">Записаться</button>
+    {% endif %}
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
