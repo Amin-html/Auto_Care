@@ -11,6 +11,7 @@
           {% csrf_token %}<button class="text-red-500">Отменить</button>
         </form>
       {% endif %}
+      {% if a.order.status == "closed" %}<a href="{% url 'order' a.order.pk %}" class="text-accent">Заказ-наряд и оплата →</a>{% endif %}
     </article>
   {% empty %}<p class="text-muted">Записей пока нет.</p>{% endfor %}
 </div>
