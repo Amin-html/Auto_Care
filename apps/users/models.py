@@ -27,6 +27,7 @@ class User(AbstractUser):
     email = models.EmailField("Email", unique=True)
     phone = models.CharField("Телефон", max_length=20, blank=True)
     role = models.CharField("Роль", max_length=10, choices=Role.choices, default=Role.CLIENT)
+    avatar = models.ImageField("Фото", upload_to="avatars/", blank=True)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = []
