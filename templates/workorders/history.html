@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-2xl font-bold my-6">История: {{ car }}</h1>
+{% for o in orders %}
+  <a href="{% url 'order' o.pk %}" class="block bg-surface border border-line rounded-xl p-4 mb-3">
+    {{ o.appointment.start_at|date:"d.m.Y" }} · {{ o.appointment.service.name }} · {{ o.total }} сом
+  </a>
+{% empty %}<p class="text-muted">Обслуживаний ещё не было.</p>{% endfor %}
+{% endblock %}

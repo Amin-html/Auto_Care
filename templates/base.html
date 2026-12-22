@@ -24,6 +24,8 @@
           <a href="{% url 'service_list' %}">Услуги</a>
           <a href="{% url 'book' %}">Записаться</a>
           <a href="{% url 'my_appointments' %}">Мои записи</a>
+          {% if user.role == "manager" or user.role == "admin" %}<a href="{% url 'dispatch' %}">Диспетчерская</a>{% endif %}
+          {% if user.role == "master" %}<a href="{% url 'jobs' %}">Мои работы</a>{% endif %}
           <form method="post" action="{% url 'logout' %}">{% csrf_token %}
             <button class="text-muted">Выйти</button>
           </form>

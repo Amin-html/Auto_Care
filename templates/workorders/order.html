@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto mt-6">
+  <h1 class="text-2xl font-bold">Заказ-наряд №{{ order.pk }}</h1>
+  <p class="text-muted">{{ order.appointment.car }} · пробег {{ order.mileage }} км · {{ order.get_status_display }}</p>
+  {% for i in order.items.all %}
+    <div class="flex justify-between gap-2 border-b border-line py-2">
+      <span>{{ i.title }} × {{ i.quantity }}</span><span>{{ i.cost }} сом</span>
+      {% if can_edit %}<form method="post" action="{% url 'order_action' order.pk 'remove' %}">{% csrf_token %}<input type="hidden" name="item" value="{{ i.pk }}"><button class="text-red-500">✕</button></form>{% endif %}
+    </div>
+  {% empty %}<p class="text-muted py-4">Работ пока нет.</p>{% endfor %}
+  {% if order.status == "closed" %}<p class="text-xl text-accent mt-4">Итого: {{ order.total }} сом</p>{% endif %}
+  {% if can_edit %}
+    <form method="post" action="{% url 'order_action' order.pk 'add' %}" class="auth mt-4 space-y-2">
+      {% csrf_token %}{{ form.as_p }}<button class="border border-accent text-accent px-4 py-2 rounded-lg">+ Добавить работу</button>
+    </form>
+    <form method="post" action="{% url 'order_action' order.pk 'close' %}" onsubmit="return confirm('Закрыть заказ? Изменить будет нельзя.')">
+      {% csrf_token %}<button class="w-full bg-accent text-bg font-semibold py-3 rounded-lg mt-4">Закрыть заказ</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

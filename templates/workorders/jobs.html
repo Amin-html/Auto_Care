@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="text-3xl font-bold my-6">Мои работы</h1>
+{% for a in items %}
+  <article class="bg-surface border border-line rounded-xl p-4 mb-3">
+    <p class="font-semibold">{{ a.start_at|date:"d.m H:i" }} · {{ a.service.name }} · {{ a.car }}</p>
+    <p class="text-muted text-sm">{{ a.complaint }}</p>
+    {% if a.status == "confirmed" %}
+      <form method="post" action="{% url 'start' a.pk %}" class="flex gap-2 mt-2">
+        {% csrf_token %}
+        <input type="number" name="mileage" min="{{ a.car.mileage }}" placeholder="Пробег" required class="bg-bg border border-line rounded-lg p-2">
+        <button class="bg-accent text-bg px-4 rounded-lg">Начать</button>
+      </form>
+    {% else %}<a href="{% url 'order' a.order.pk %}" class="text-accent">Открыть заказ-наряд →</a>{% endif %}
+  </article>
+{% empty %}<p class="text-muted">Назначенных работ нет.</p>{% endfor %}
+{% endblock %}
