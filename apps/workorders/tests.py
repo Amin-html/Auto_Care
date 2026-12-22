@@ -39,3 +39,8 @@ class WorkOrderTests(TestCase):
     def test_client_cannot_open_dispatch(self):
         self.client.force_login(self.client_user)
         self.assertEqual(self.client.get(reverse("dispatch")).status_code, 403)
+
+class WebhookTests(TestCase):
+    def test_fake_webhook_rejected(self):
+        response = self.client.post(reverse("stripe_webhook"), "{}", content_type="application/json")
+        self.assertEqual(response.status_code, 400)

@@ -13,6 +13,7 @@ class WorkOrder(models.Model):
     mileage = models.PositiveIntegerField("Пробег")
     status = models.CharField(max_length=6, choices=Status.choices, default=Status.OPEN)
     total = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    paid_at = models.DateTimeField(null=True, blank=True)
 
 
 class WorkItem(models.Model):
