@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
     'apps.users',
     "apps.garage",
+    "apps.booking",
 ]
 
 MIDDLEWARE = [

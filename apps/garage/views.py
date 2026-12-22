@@ -3,6 +3,10 @@ from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
+from django.contrib import messages
+from django.db.models import ProtectedError
+from django.shortcuts import redirect
+
 from .forms import CarForm
 from .models import Car
 
@@ -39,4 +43,9 @@ class CarUpdate(OwnCarsMixin, UpdateView):
 
 
 class CarDelete(OwnCarsMixin, DeleteView):
-    pass
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except ProtectedError:
+            messages.error(self.request, "Нельзя удалить: у машины есть записи.")
+            return redirect("car_list")
