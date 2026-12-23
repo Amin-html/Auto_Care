@@ -4,8 +4,9 @@
 <head>
   <meta charset="utf-8">
   <script>document.documentElement.classList.add("js")</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{% block title %}AutoCare{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
@@ -13,10 +14,10 @@
       --color-accent: #c7ff32; --color-muted: #a1a8b3;
     }
   </style>
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=2">
 </head>
 <body class="bg-bg text-white min-h-screen flex flex-col">
-  <header class="border-b border-line">
+  <header class="glass sticky top-0 z-20 border-b border-line">
     <nav class="max-w-6xl mx-auto p-4 flex flex-wrap items-center justify-between gap-x-4">
       <a href="{% url 'home' %}" class="font-bold tracking-widest"><span class="text-accent">A</span> AUTOCARE</a>
       <button type="button" id="burger" class="burger" aria-label="Меню" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -45,6 +46,18 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="border-t border-line p-4 text-center text-muted text-sm">© AutoCare, Бишкек</footer>
-<script src="{% static 'js/ui.js' %}"></script>
+<div class="dock">
+    <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Главная</span></a>
+    <a href="{% url 'service_list' %}" {% if request.resolver_match.url_name == 'service_list' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M14 6l2-3a5 5 0 0 1 5 5l-2 3"/></svg><span>Услуги</span></a>
+    {% if user.is_authenticated %}
+      {% if user.role == "client" or user.role == "admin" %}<a href="{% url 'book' %}" {% if request.resolver_match.url_name == 'book' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4M16 3v4M12 11v6M9 14h6"/></svg><span>Запись</span></a><a href="{% url 'car_list' %}" {% if request.resolver_match.url_name == 'car_list' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v3M19 16v3M3 16v-4l2-6h14l2 6v4zM3 12h18M7 14h.01M17 14h.01"/></svg><span>Гараж</span></a>{% endif %}
+      {% if user.role == "manager" %}<a href="{% url 'dispatch' %}" {% if request.resolver_match.url_name == 'dispatch' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v15H5zM8 3v4M16 3v4M12 11v6M9 14h6"/></svg><span>Диспетчер</span></a>{% endif %}
+      {% if user.role == "master" %}<a href="{% url 'jobs' %}" {% if request.resolver_match.url_name == 'jobs' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9M14 6l2-3a5 5 0 0 1 5 5l-2 3"/></svg><span>Работы</span></a>{% endif %}
+      <a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Профиль</span></a>
+    {% else %}
+      <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Войти</span></a>
+    {% endif %}
+  </div>
+  <script src="{% static 'js/ui.js' %}?v=2"></script>
 </body>
 </html>

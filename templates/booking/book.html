@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
+<div class="banner reveal" style="background-image:url('{% static 'img/booking.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div>
 <div class="max-w-xl mx-auto mt-6 space-y-4">
   <h1 class="text-2xl font-bold">Запись на сервис</h1>
   <div class="text-red-500">{{ form.non_field_errors }}{% if form.is_bound %}{{ form.car.errors }}{{ form.start.errors }}{% endif %}</div>

@@ -27,3 +27,29 @@
 img { max-width: 100%; }
 main { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { *, .js .reveal { transition: none !important; } .js .reveal { opacity: 1; translate: none; } .card:hover { transform: none; } }
+
+/* стекло */
+.glass, .dock { background: rgba(20,27,31,.65); -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%); }
+.dock { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; padding: 6px; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; animation: rise .5s both; }
+.dock a { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 16px; font-size: 11px; color: #a1a8b3; transition: color .2s, background .2s, transform .15s; }
+.dock a[aria-current=page] { color: #c7ff32; background: rgba(199,255,50,.12); }
+.dock a:active { transform: scale(.92); }
+.dock svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 767px) { body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); } }
+@media (min-width: 768px) { .dock { display: none; } }
+
+/* картинки и анимации */
+.banner { height: 180px; margin-top: 8px; border-radius: 16px; background: center / cover no-repeat; }
+.hero-img { animation: zoom 1.6s ease-out both; }
+h1 { animation: rise .7s both; }
+.menu.open { animation: rise .25s both; }
+main a, main button { transition: transform .2s, filter .2s; }
+main a.bg-accent:hover, main button.bg-accent:hover { transform: translateY(-2px); filter: brightness(1.08); }
+main .bg-accent:active { transform: scale(.97); }
+.card .pic { transition: transform .5s; }
+.card:hover .pic { transform: scale(1.06); }
+.grid > .reveal:nth-child(3n+2) { transition-delay: .1s; }
+.grid > .reveal:nth-child(3n) { transition-delay: .2s; }
+@keyframes rise { from { opacity: 0; translate: 0 18px; } }
+@keyframes zoom { from { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card:hover .pic { transform: none; } }

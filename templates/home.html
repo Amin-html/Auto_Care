@@ -2,7 +2,7 @@
 {% load static %}
 {% block content %}
 <section class="relative overflow-hidden rounded-2xl mt-2 min-h-[28rem] flex items-end md:items-center">
-  <img src="{% static 'img/hero.jpg' %}" alt="Автомобиль в сервисе" class="absolute inset-0 w-full h-full object-cover">
+  <img src="{% static 'img/hero.jpg' %}" alt="Автомобиль в сервисе" class="hero-img absolute inset-0 w-full h-full object-cover">
   <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-bg via-bg/80 to-transparent"></div>
   <div class="relative p-5 md:p-12 max-w-xl">
     <h1 class="text-3xl md:text-5xl font-bold leading-tight">Профессиональный автосервис для вашего <span class="text-accent">автомобиля</span></h1>
@@ -15,15 +15,15 @@
   <h2 class="text-2xl font-bold">Популярные услуги</h2>
   <div class="grid sm:grid-cols-3 gap-4 mt-4">
     <a href="{% url 'service_list' %}" class="reveal card block bg-surface border border-line rounded-xl overflow-hidden">
-      <div class="pic" style="background-image:url('{% static 'img/diagnostics.jpg' %}')"></div>
+      <div class="pic" style="background-image:url('{% static 'img/diagnostics.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div>
       <div class="p-4"><h3 class="font-semibold">Диагностика</h3><p class="text-muted text-sm mt-1">Найдём причину неисправности до начала ремонта.</p></div>
     </a>
     <a href="{% url 'service_list' %}" class="reveal card block bg-surface border border-line rounded-xl overflow-hidden">
-      <div class="pic" style="background-image:url('{% static 'img/oil.jpg' %}')"></div>
+      <div class="pic" style="background-image:url('{% static 'img/oil.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div>
       <div class="p-4"><h3 class="font-semibold">Замена масла</h3><p class="text-muted text-sm mt-1">Займёт около 30 минут.</p></div>
     </a>
     <a href="{% url 'service_list' %}" class="reveal card block bg-surface border border-line rounded-xl overflow-hidden">
-      <div class="pic" style="background-image:url('{% static 'img/brakes.jpg' %}')"></div>
+      <div class="pic" style="background-image:url('{% static 'img/brakes.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div>
       <div class="p-4"><h3 class="font-semibold">Тормозная система</h3><p class="text-muted text-sm mt-1">Проверка и обслуживание тормозов.</p></div>
     </a>
   </div>
@@ -32,9 +32,9 @@
 <section class="pb-12">
   <h2 class="text-2xl font-bold">Как это работает</h2>
   <ol class="grid md:grid-cols-3 gap-6 mt-4">
-    <li class="reveal border-t-2 border-accent pt-3"><h3 class="font-semibold">1. Добавьте машину</h3><p class="text-muted text-sm mt-1">Марка, модель и номер сохранятся в гараже.</p></li>
-    <li class="reveal border-t-2 border-accent pt-3"><h3 class="font-semibold">2. Выберите время</h3><p class="text-muted text-sm mt-1">Услуга, пост и свободный слот.</p></li>
-    <li class="reveal border-t-2 border-accent pt-3"><h3 class="font-semibold">3. Приезжайте</h3><p class="text-muted text-sm mt-1">Менеджер подтвердит запись, а работы останутся в истории.</p></li>
+    <li class="reveal border-t-2 border-accent pt-3"><div class="pic rounded-lg mb-3" style="background-image:url('{% static 'img/step-car.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div><h3 class="font-semibold">1. Добавьте машину</h3><p class="text-muted text-sm mt-1">Марка, модель и номер сохранятся в гараже.</p></li>
+    <li class="reveal border-t-2 border-accent pt-3"><div class="pic rounded-lg mb-3" style="background-image:url('{% static 'img/step-time.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div><h3 class="font-semibold">2. Выберите время</h3><p class="text-muted text-sm mt-1">Услуга, пост и свободный слот.</p></li>
+    <li class="reveal border-t-2 border-accent pt-3"><div class="pic rounded-lg mb-3" style="background-image:url('{% static 'img/step-visit.jpg' %}'), url('{% static 'img/hero.jpg' %}')"></div><h3 class="font-semibold">3. Приезжайте</h3><p class="text-muted text-sm mt-1">Менеджер подтвердит запись, а работы останутся в истории.</p></li>
   </ol>
 </section>
 {% endblock %}
