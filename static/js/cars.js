@@ -42,6 +42,28 @@ if (make && model) {
     const key = Object.keys(CARS).find((name) => name.toLowerCase() === typed);
     fill(models, CARS[key] || []);
   };
-  make.addEventListener("input", update);
+  const picker = (input, values) => {
+    const box = document.createElement("div");
+    box.className = "chips";
+    input.after(box);
+    return () => box.replaceChildren(...values().map((value) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = input.value === value ? "chip on" : "chip";
+      b.textContent = value;
+      b.addEventListener("click", () => {
+        input.value = value;
+        input.dispatchEvent(new Event("input"));
+      });
+      return b;
+    }));
+  };
+  const current = () => CARS[Object.keys(CARS).find((n) => n.toLowerCase() === make.value.trim().toLowerCase())] || [];
+  const showMakes = picker(make, () => Object.keys(CARS));
+  const showModels = picker(model, current);
+  make.addEventListener("input", () => { update(); showMakes(); showModels(); });
+  model.addEventListener("input", showModels);
   update();
+  showMakes();
+  showModels();
 }

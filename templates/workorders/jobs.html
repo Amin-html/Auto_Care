@@ -4,11 +4,17 @@
 {% for a in items %}
   <article class="bg-surface border border-line rounded-xl p-4 mb-3">
     <p class="font-semibold">{{ a.start_at|date:"d.m H:i" }} · {{ a.service.name }} · {{ a.car }}</p>
-    <p class="text-muted text-sm">{{ a.complaint }}</p>
+    <dl class="facts">
+      <div><dt>Клиент записался на</dt><dd>{{ a.service.name }}</dd></div>
+      <div><dt>Цена при записи</dt><dd>{{ a.price }} сом</dd></div>
+      <div><dt>Пробег в карточке</dt><dd>{{ a.car.mileage }} км</dd></div>
+      <div><dt>Жалоба</dt><dd>{{ a.complaint|default:"не указана" }}</dd></div>
+    </dl>
     {% if a.status == "confirmed" %}
-      <form method="post" action="{% url 'start' a.pk %}" class="flex gap-2 mt-2">
+      <form method="post" action="{% url 'start' a.pk %}" class="flex flex-wrap gap-2 mt-2">
         {% csrf_token %}
         <input type="number" name="mileage" min="{{ a.car.mileage }}" placeholder="Пробег" required class="bg-bg border border-line rounded-lg p-2">
+        <button type="button" class="chip" data-fill="mileage" data-value="{{ a.car.mileage|stringformat:'s' }}">Как в карточке</button>
         <button class="bg-accent text-bg px-4 rounded-lg">Начать</button>
       </form>
     {% else %}<a href="{% url 'order' a.order.pk %}" class="text-accent">Открыть заказ-наряд →</a>{% endif %}

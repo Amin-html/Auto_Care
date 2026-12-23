@@ -1,3 +1,5 @@
+from collections import defaultdict
+from decimal import Decimal
 from functools import wraps
 
 from django import forms
@@ -6,7 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
@@ -44,13 +46,37 @@ def dispatch(request):
     status = request.GET.get("status", "")
     if status:
         items = items.filter(status=status)
+
+    closed_orders = (
+        WorkOrder.objects.filter(status="closed")
+        .select_related("appointment")
+    )
+    by_month = defaultdict(lambda: {"total": Decimal("0"), "count": 0, "paid": Decimal("0")})
+    total_revenue = Decimal("0")
+
+    for order in closed_orders:
+        val = order.total or Decimal("0")
+        total_revenue += val
+        m = order.appointment.start_at.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+        by_month[m]["total"] += val
+        by_month[m]["count"] += 1
+        if order.paid_at:
+            by_month[m]["paid"] += val
+
+    months = [
+        {"month": m, **data}
+        for m, data in sorted(by_month.items(), key=lambda x: x[0], reverse=True)[:12]
+    ]
+
     return render(request, "workorders/dispatch.html", {
+        "months": months,
+        "top": max((m["total"] for m in months), default=0),
         "page": Paginator(items, 10).get_page(request.GET.get("page")),
         "status": status,
         "statuses": Appointment.Status.choices,
         "masters": User.objects.filter(role=User.Role.MASTER, is_active=True),
         "bays": Bay.objects.annotate(load=Count("appointment", filter=Q(appointment__status__in=Appointment.BUSY))),
-        "revenue": WorkOrder.objects.filter(status="closed").aggregate(s=Sum("total"))["s"] or 0,
+        "revenue": total_revenue,
     })
 
 

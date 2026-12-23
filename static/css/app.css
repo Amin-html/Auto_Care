@@ -53,3 +53,26 @@ main .bg-accent:active { transform: scale(.97); }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } }
 @keyframes zoom { from { scale: 1.12; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .card:hover .pic { transform: none; } }
+
+/* подсказки, фильтр, карточка */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { border: 1px solid #2a2f37; border-radius: 999px; padding: 6px 14px; font-size: 14px; animation: rise .3s both; }
+.chip:hover, .chip.on { border-color: #c7ff32; color: #c7ff32; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
+.facts div { background: #0b0f14; border-radius: 8px; padding: 8px 12px; }
+.facts dt { font-size: 12px; color: #a1a8b3; }
+[data-make][hidden] { display: none; }
+dialog { margin: auto; width: min(92vw, 560px); background: #141b1f; color: #fff; border: 1px solid #2a2f37; border-radius: 16px; padding: 12px; }
+dialog[open] { animation: rise .3s both; }
+dialog::backdrop { background: rgba(0,0,0,.65); backdrop-filter: blur(6px); }
+dialog > .chip { margin-bottom: 8px; }
+@view-transition { navigation: auto; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.bar { height: 8px; border-radius: 99px; background: #c7ff32; animation: grow .8s both; transform-origin: left; }
+@keyframes grow { from { scale: 0 1; } }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 10px 0; font-size: 11px; color: #a1a8b3; }
+.steps li { border-top: 4px solid #2a2f37; padding-top: 4px; }
+.steps[data-s=pending] li:nth-child(-n+1), .steps[data-s=confirmed] li:nth-child(-n+2), .steps[data-s=in_progress] li:nth-child(-n+3), .steps[data-s=done] li { border-color: #c7ff32; color: #fff; }
+@media print { header, footer, .dock, form, .chips, .no-print { display: none !important; } body, body * { background: #fff !important; color: #000 !important; } }

@@ -7,14 +7,17 @@
   <a href="{% url 'car_add' %}" class="bg-accent text-bg font-semibold px-4 py-2 rounded-lg">+ Добавить</a>
 </div>
 <form class="auth mt-4"><input name="q" value="{{ request.GET.q }}" placeholder="Марка, модель или номер"></form>
+<div id="makes" class="chips"></div>
+<div id="models" class="chips"></div>
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
   {% for car in object_list %}
-    <article class="bg-surface border border-line rounded-xl overflow-hidden">
+    <article data-make="{{ car.make }}" data-model="{{ car.model }}" class="reveal card bg-surface border border-line rounded-xl overflow-hidden">
       {% if car.photo %}<img src="{{ car.photo.url }}" alt="{{ car }}" class="w-full aspect-[4/3] object-cover">
       {% else %}<div class="aspect-[4/3] grid place-items-center text-muted">Нет фото</div>{% endif %}
       <div class="p-4">
         <h2 class="font-semibold">{{ car.make }} {{ car.model }}</h2>
         <p class="text-muted text-sm">{{ car.year }} · {{ car.plate }} · {{ car.mileage }} км</p>
+        <a href="{% url 'car_detail' car.pk %}" class="mr-4">Подробнее</a>
         <a href="{% url 'car_edit' car.pk %}" class="text-accent mr-4">Изменить</a>
         <a href="{% url 'car_history' car.pk %}" class="mr-4">История</a>
         <a href="{% url 'car_delete' car.pk %}" class="text-red-500">Удалить</a>

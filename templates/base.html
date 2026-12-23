@@ -14,12 +14,12 @@
       --color-accent: #c7ff32; --color-muted: #a1a8b3;
     }
   </style>
-  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=4">
 </head>
 <body class="bg-bg text-white min-h-screen flex flex-col">
   <header class="glass sticky top-0 z-20 border-b border-line">
     <nav class="max-w-6xl mx-auto p-4 flex flex-wrap items-center justify-between gap-x-4">
-      <a href="{% url 'home' %}" class="font-bold tracking-widest"><span class="text-accent">A</span> AUTOCARE</a>
+      <a href="{% url 'home' %}" class="font-bold tracking-widest"><img src="{% static 'img/favicon.svg' %}" alt="" class="inline w-8 h-8 mr-2 align-middle">AUTOCARE</a>
       <button type="button" id="burger" class="burger" aria-label="Меню" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <div id="menu" class="menu">
       <a href="{% url 'service_list' %}">Услуги</a>
@@ -58,6 +58,6 @@
       <a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Войти</span></a>
     {% endif %}
   </div>
-  <script src="{% static 'js/ui.js' %}?v=2"></script>
+  <script src="{% static 'js/ui.js' %}?v=4"></script>
 </body>
 </html>
