@@ -4,3 +4,26 @@
 .auth .helptext { display: none; }
 .auth select, .auth textarea { width: 100%; background: #0b0f14; border: 1px solid #2a2f37; border-radius: 8px; padding: 12px; margin-top: 4px; }
 .auth input[type=radio] { width: auto; }
+
+/* меню */
+@media (min-width: 768px) { .burger { display: none !important; } }
+.burger { width: 44px; height: 44px; display: grid; place-content: center; gap: 5px; }
+.burger span { display: block; width: 22px; height: 2px; background: #fff; transition: transform .25s, opacity .25s; }
+.burger[aria-expanded=true] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger[aria-expanded=true] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded=true] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.menu { display: flex; flex-direction: column; width: 100%; }
+.menu a, .menu button { min-height: 44px; display: flex; align-items: center; gap: 8px; }
+.menu a:hover, .menu button:hover { color: #c7ff32; }
+@media (max-width: 767px) { .js .menu { display: none; } .js .menu.open { display: flex; } }
+@media (min-width: 768px) { .menu { flex-direction: row; width: auto; flex: 1; justify-content: space-between; align-items: center; margin-left: 32px; } }
+
+/* карточки и появление */
+.card { transition: transform .25s, border-color .25s; }
+.card:hover, .card:focus-within { transform: translateY(-4px); border-color: #c7ff32; }
+.pic { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; background: #1d272c center / cover no-repeat; }
+.js .reveal { opacity: 0; translate: 0 16px; transition: opacity .5s, translate .5s, transform .25s, border-color .25s; }
+.js .reveal.shown { opacity: 1; translate: none; }
+img { max-width: 100%; }
+main { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { *, .js .reveal { transition: none !important; } .js .reveal { opacity: 1; translate: none; } .card:hover { transform: none; } }

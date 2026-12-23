@@ -3,11 +3,15 @@
 <h1 class="text-3xl font-bold mt-6">Услуги</h1>
 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
   {% for s in services %}
-    <article class="bg-surface border border-line rounded-xl p-4">
-      <h2 class="font-semibold">{{ s.name }}</h2>
-      <p class="text-muted text-sm">{{ s.description }} {{ s.duration_minutes }} мин</p>
-      <p class="text-accent mt-2">от {{ s.base_price }} сом</p>
-      <a href="{% url 'book' %}?service={{ s.pk }}" class="inline-block mt-2">Записаться →</a>
+    <article class="reveal card flex flex-col bg-surface border border-line rounded-xl overflow-hidden">
+      {% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}" class="pic" loading="lazy">{% else %}<div class="pic" aria-hidden="true"></div>{% endif %}
+      <div class="p-4 flex flex-col flex-1">
+        <h2 class="font-semibold">{{ s.name }}</h2>
+        {% if s.description %}<p class="text-muted text-sm mt-1">{{ s.description }}</p>{% endif %}
+        <p class="text-muted text-sm">{{ s.duration_minutes }} мин</p>
+        <p class="text-accent mt-auto pt-2">от {{ s.base_price }} сом</p>
+        <a href="{% url 'book' %}?service={{ s.pk }}" class="inline-block py-2">Записаться →</a>
+      </div>
     </article>
   {% empty %}<p class="text-muted">Услуг пока нет.</p>{% endfor %}
 </div>
