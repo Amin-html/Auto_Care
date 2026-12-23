@@ -8,6 +8,7 @@ class Service(models.Model):
     base_price = models.DecimalField("Цена, сом", max_digits=10, decimal_places=2)
     duration_minutes = models.PositiveSmallIntegerField("Длительность, мин")
     is_active = models.BooleanField(default=True)
+    image = models.ImageField("Картинка", upload_to="services/", blank=True)
 
     def __str__(self):
         return f"{self.name} — {self.base_price} сом, {self.duration_minutes} мин"
