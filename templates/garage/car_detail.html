@@ -2,13 +2,17 @@
 {% block content %}
 <h1 class="text-3xl font-bold mt-6">{{ car.make }} {{ car.model }}</h1>
 <p class="text-muted">{{ car.year }} год, {{ car.plate }}, {{ car.mileage }} км</p>
-<div class="gallery mt-4">
+<div class="swiper mt-4">
+<div class="slides">
   {% if car.photo %}<img src="{{ car.photo.url }}" alt="{{ car }}">{% endif %}
   {% for p in car.photos.all %}
     <figure class="relative"><img src="{{ p.image.url }}" alt="{{ car }}">
       <form method="post" action="{% url 'photo_delete' p.pk %}" class="absolute top-2 right-2">{% csrf_token %}<button class="chip bg-bg" aria-label="Удалить фото">✕</button></form>
     </figure>
   {% endfor %}
+</div>
+<button type="button" class="prev" aria-label="Назад">‹</button><button type="button" class="next" aria-label="Вперёд">›</button>
+<p class="count text-muted text-sm text-center"></p>
 </div>
 {% if car.photos.count < max_photos %}
 <form method="post" enctype="multipart/form-data" action="{% url 'photo_add' car.pk %}" class="auth mt-3">

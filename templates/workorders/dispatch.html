@@ -11,15 +11,10 @@
     </div>
   {% empty %}<p class="text-muted mt-2">Закрытых заказов пока нет.</p>{% endfor %}
 </section>
-<form class="auth max-w-xs my-4">
-  <select name="status" onchange="this.form.submit()">
-    <option value="">Все статусы</option>
-    {% for value, label in statuses %}<option value="{{ value }}" {% if value == status %}selected{% endif %}>{{ label }}</option>{% endfor %}
-  </select>
-</form>
+{% include "booking/filters.html" %}
 {% for a in page %}
-  <article class="bg-surface border border-line rounded-xl p-4 mb-3">
-    <p class="font-semibold">{{ a.start_at|date:"d.m H:i" }} · {{ a.bay }} · {{ a.service.name }} · <span class="text-accent">{{ a.get_status_display }}</span></p>
+  <article class="reveal edge-{{ a.status }} bg-surface border border-line rounded-xl p-4 mb-3">
+    <p class="font-semibold">{{ a.start_at|date:"d.m H:i" }} · {{ a.bay }} · {{ a.service.name }} · <span class="badge st-{{ a.status }}">{{ a.get_status_display }}</span>{% if a.order.status == "closed" %} <span class="badge {% if a.order.paid_at %}st-done{% else %}st-cancelled{% endif %}">{% if a.order.paid_at %}Оплачен{% else %}Не оплачен{% endif %}</span>{% endif %}</p>
     <p class="text-muted text-sm">{{ a.client.email }} · {{ a.car }} · мастер: {{ a.master|default:"не назначен" }}</p>
     {% if a.complaint %}<p class="text-sm">{{ a.complaint }}</p>{% endif %}
     {% if a.status == "pending" %}
@@ -38,6 +33,6 @@
     {% endif %}
   </article>
 {% empty %}<p class="text-muted">Записей нет.</p>{% endfor %}
-{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&status={{ status }}">← Назад</a>{% endif %}
-{% if page.has_next %}<a href="?page={{ page.next_page_number }}&status={{ status }}">Дальше →</a>{% endif %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&tab={{ tab }}&pay={{ pay }}&q={{ q|urlencode }}">← Назад</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&tab={{ tab }}&pay={{ pay }}&q={{ q|urlencode }}">Дальше →</a>{% endif %}
 {% endblock %}

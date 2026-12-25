@@ -13,6 +13,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from apps.booking.filters import filter_appointments
 from apps.booking.models import Appointment, Bay
 from apps.users.models import User
 
@@ -42,10 +43,8 @@ class ItemForm(forms.ModelForm):
 
 @role_required(*MANAGERS)
 def dispatch(request):
-    items = Appointment.objects.select_related("client", "car", "service", "bay", "master").order_by("start_at")
-    status = request.GET.get("status", "")
-    if status:
-        items = items.filter(status=status)
+    items = Appointment.objects.select_related("client", "car", "service", "bay", "order", "master")
+    items, filters = filter_appointments(request, items)
 
     closed_orders = (
         WorkOrder.objects.filter(status="closed")
@@ -69,11 +68,10 @@ def dispatch(request):
     ]
 
     return render(request, "workorders/dispatch.html", {
+        **filters,
         "months": months,
         "top": max((m["total"] for m in months), default=0),
         "page": Paginator(items, 10).get_page(request.GET.get("page")),
-        "status": status,
-        "statuses": Appointment.Status.choices,
         "masters": User.objects.filter(role=User.Role.MASTER, is_active=True),
         "bays": Bay.objects.annotate(load=Count("appointment", filter=Q(appointment__status__in=Appointment.BUSY))),
         "revenue": total_revenue,

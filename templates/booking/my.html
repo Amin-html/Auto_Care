@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% block content %}
 <h1 class="text-3xl font-bold mt-6">Мои записи</h1>
-<div class="space-y-3 mt-4">
+{% include "booking/filters.html" %}
+<div class="space-y-3">
   {% for a in page %}
-    <article class="bg-surface border border-line rounded-xl p-4">
-      <p class="font-semibold">{{ a.service.name }} · <span class="text-accent">{{ a.get_status_display }}</span></p>
+    <article class="reveal edge-{{ a.status }} bg-surface border border-line rounded-xl p-4">
+      <p class="font-semibold">{{ a.service.name }} · <span class="badge st-{{ a.status }}">{{ a.get_status_display }}</span>{% if a.order.status == "closed" %} <span class="badge {% if a.order.paid_at %}st-done{% else %}st-cancelled{% endif %}">{% if a.order.paid_at %}Оплачен{% else %}Не оплачен{% endif %}</span>{% endif %}</p>
       <p class="text-muted text-sm">{{ a.start_at|date:"d.m.Y H:i" }} (Бишкек) · {{ a.bay }} · {{ a.car }} · {{ a.price }} сом</p>
       {% if a.status != "cancelled" %}<ol class="steps" data-s="{{ a.status }}"><li>Ожидает</li><li>Подтверждена</li><li>В работе</li><li>Готово</li></ol>{% endif %}
       {% if a.status == "pending" or a.status == "confirmed" %}
@@ -16,6 +17,6 @@
     </article>
   {% empty %}<p class="text-muted">Записей пока нет.</p>{% endfor %}
 </div>
-{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}">← Назад</a>{% endif %}
-{% if page.has_next %}<a href="?page={{ page.next_page_number }}">Дальше →</a>{% endif %}
+{% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&tab={{ tab }}&pay={{ pay }}&q={{ q|urlencode }}">← Назад</a>{% endif %}
+{% if page.has_next %}<a href="?page={{ page.next_page_number }}&tab={{ tab }}&pay={{ pay }}&q={{ q|urlencode }}">Дальше →</a>{% endif %}
 {% endblock %}

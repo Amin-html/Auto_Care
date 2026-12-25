@@ -5,6 +5,7 @@ from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
+from .filters import filter_appointments
 from .forms import BookingForm, SlotForm
 from .models import Appointment, Service
 from .services import create_appointment, free_slots
@@ -34,9 +35,10 @@ def book(request):
 
 @login_required
 def my_appointments(request):
-    items = request.user.appointments.select_related("car", "service", "bay")
+    items = request.user.appointments.select_related("car", "service", "bay", "order")
+    items, context = filter_appointments(request, items)
     page = Paginator(items, 10).get_page(request.GET.get("page"))
-    return render(request, "booking/my.html", {"page": page})
+    return render(request, "booking/my.html", {"page": page, **context})
 
 
 @require_POST

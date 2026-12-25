@@ -33,3 +33,11 @@ class BookingTests(TestCase):
         other = User.objects.create_user("b@test.kg", "pass-12345")
         with self.assertRaises(ValidationError):
             self.book(self.bay1, other)
+
+class ListPagesTests(TestCase):
+    def test_dispatch_and_my_appointments_open_with_filters(self):
+        from django.contrib.auth import get_user_model
+        user = get_user_model().objects.create_user("boss@test.kg", "pass12345!X", role="manager")
+        self.client.force_login(user)
+        for url in ("/dispatch/?q=bmw&tab=archive", "/dispatch/"):
+            self.assertEqual(self.client.get(url).status_code, 200)

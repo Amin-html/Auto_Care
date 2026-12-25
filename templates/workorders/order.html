@@ -1,19 +1,35 @@
 {% extends "base.html" %}
 {% block content %}
 <div class="max-w-2xl mx-auto mt-6">
-  <h1 class="text-2xl font-bold">Заказ-наряд №{{ order.pk }}</h1>
-  <p class="text-muted">{{ order.appointment.car }} · пробег {{ order.mileage }} км · {{ order.get_status_display }}</p>
-  {% for i in order.items.all %}
-    <div class="flex justify-between gap-2 border-b border-line py-2">
-      <span>{{ i.title }} × {{ i.quantity }}</span><span>{{ i.cost }} сом</span>
-      <button type="button" class="chip no-print mt-4" onclick="window.print()">Печать чека</button>
-  {% if can_edit %}<form method="post" action="{% url 'order_action' order.pk 'remove' %}">{% csrf_token %}<input type="hidden" name="item" value="{{ i.pk }}"><button class="text-red-500">✕</button></form>{% endif %}
-    </div>
-  {% empty %}<p class="text-muted py-4">Работ пока нет.</p>{% endfor %}
-  {% if order.status == "closed" %}<p class="text-xl text-accent mt-4">Итого: {{ order.total }} сом</p>{% endif %}
+  <div class="receipt reveal">
+    <header class="r-head">
+      <div><b class="r-brand">AUTOCARE</b><p>Автосервис, Бишкек</p></div>
+      <div class="text-right"><h1 class="text-xl font-bold">Заказ-наряд №{{ order.pk }}</h1><p>{{ order.appointment.start_at|date:"d.m.Y H:i" }}</p></div>
+    </header>
+    <dl class="r-info">
+      <div><dt>Клиент</dt><dd>{{ order.appointment.client.get_full_name|default:order.appointment.client.email }}</dd></div>
+      <div><dt>Автомобиль</dt><dd>{{ order.appointment.car }}</dd></div>
+      <div><dt>Пробег</dt><dd>{{ order.mileage }} км</dd></div>
+      <div><dt>Мастер</dt><dd>{% with m=order.appointment.master %}{% if m %}{% firstof m.first_name m.email %}{% else %}не назначен{% endif %}{% endwith %}</dd></div>
+    </dl>
+    <table class="r-table">
+      <thead><tr><th>Работа</th><th>Кол-во</th><th>Цена</th><th>Сумма</th>{% if can_edit %}<th></th>{% endif %}</tr></thead>
+      <tbody>
+      {% for i in order.items.all %}
+        <tr><td>{{ i.title }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price }}</td><td>{{ i.cost }}</td>
+          {% if can_edit %}<td><form method="post" action="{% url 'order_action' order.pk 'remove' %}">{% csrf_token %}<input type="hidden" name="item" value="{{ i.pk }}"><button class="chip" aria-label="Убрать">✕</button></form></td>{% endif %}</tr>
+      {% empty %}<tr><td colspan="4">Работ пока нет.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {% if order.status == "closed" %}
+      <p class="r-total"><span>Итого</span><b>{{ order.total }} сом</b></p>
+      <p class="r-stamp {% if order.paid_at %}paid{% endif %}">{% if order.paid_at %}ОПЛАЧЕНО {{ order.paid_at|date:"d.m.Y H:i" }}{% else %}НЕ ОПЛАЧЕНО{% endif %}</p>
+    {% endif %}
+    <div class="r-sign"><span>Мастер ____________</span><span>Клиент ____________</span></div>
+  </div>
+  {% if order.status == "closed" %}<button type="button" class="chip no-print mt-4" onclick="window.print()">Печать чека</button>{% endif %}
   {% if order.status == "closed" %}
-    {% if order.paid_at %}<p class="text-accent mt-2">✔ Оплачено {{ order.paid_at|date:"d.m.Y H:i" }}</p>
-    {% elif user.id == order.appointment.client_id %}
+    {% if not order.paid_at and user.id == order.appointment.client_id %}
       <form method="post" action="{% url 'pay' order.pk %}">{% csrf_token %}
         <button class="w-full bg-accent text-bg font-semibold py-3 rounded-lg mt-4">Оплатить картой (тест)</button>
       </form>
